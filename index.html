@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Administración de Estudiantes</title>
+  <link rel="stylesheet" href="Styles/styles.css">
+  
+</head>
+<body>
+
+  <header class="header">
+    <h1 class="logo">QUIPUX</h1>
+   
+      <span>Carolina Fernández Echeverry</span>
+      
+    
+  </header>
+
+  <nav class="sidebar">
+    <ul>
+      <li><a href="#">Estudiantes</a></li>
+      <li><a href="#">Grupos</a></li>
+      <li><a href="#">Materias</a></li>
+      <li><a href="#">Evaluaciones</a></li>
+      <li><a href="#">Informes</a></li>
+    </ul>
+  </nav>
+
+  <main>
+    <section class="filtros">
+      <h2>Administración de estudiantes</h2>
+      <form>
+        <label for="grado">Grado</label>
+        <select id="grado"></select>
+
+        <label for="grupo">Grupo</label>
+        <select id="grupo"></select>
+
+        <label for="tipo-doc">Identificación</label>
+        <select id="tipo-doc">
+          <option>TI</option>
+          <option>CC</option>
+        </select>
+        <input type="text" placeholder="Número documento">
+
+        <label for="estudiante">Estudiante</label>
+        <select id="estudiante">
+          <option>Seleccionar</option>
+        </select>
+
+        <button type="submit">Buscar</button>
+        <button type="reset">Limpiar</button>
+        <button type="button">+ Nuevo</button>
+      </form>
+    </section>
+
+    <section class="tabla">
+      <h3>Resultados</h3>
+      <table>
+        <thead>
+          <tr>
+            <th>Código</th>
+            <th>Identificación</th>
+            <th>Estudiante</th>
+            <th>Grado</th>
+            <th>Grupo</th>
+            <th>Estado</th>
+            <th>Acciones</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>2022101</td>
+            <td>TI 1088123456</td>
+            <td>Camila Fernández Rojas</td>
+            <td>10</td>
+            <td>A</td>
+            <td>En curso</td>
+            <td>
+              <button>Editar</button>
+              <button>Eliminar</button>
+            </td>
+          </tr>
+          <tr>
+            <td>2022102</td>
+            <td>TI 1088123499</td>
+            <td>Juan Felipe Montoya Rios</td>
+            <td>10</td>
+            <td>A</td>
+            <td>Apobado</td>
+            <td>
+              <button>Editar</button>
+              <button>Eliminar</button>
+            </td>
+          </tr>
+          <tr>
+            <td>2022103</td>
+            <td>CC 10894566789</td>
+            <td>Luisa Maria Cruz Hernández</td>
+            <td>10</td>
+            <td>B</td>
+            <td>Reprobado</td>
+            <td>
+              <button>Editar</button>
+              <button>Eliminar</button>
+            </td>
+          </tr>
+          <tr>
+            <td>2022104</td>
+            <td>TI 1088120099</td>
+            <td>Ana Maria Cruz Hernández</td>
+            <td>10</td>
+            <td>B</td>
+            <td>En curso</td>
+            <td>
+              <button>Editar</button>
+              <button>Eliminar</button>
+            </td>
+          </tr>
+          <tr>
+            <td>2022105</td>
+            <td>TI 1087013499</td>
+            <td>Santiago Sánchez Rivera</td>
+            <td>10</td>
+            <td>A</td>
+            <td>En curso</td>
+            <td>
+              <button>Editar</button>
+              <button>Eliminar</button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+  </main>
+
+  <dialog id="modalEliminar">
+    <h3>Eliminar estudiante</h3>
+    <p>¿Estás seguro que deseas eliminar el registro de estudiante?</p>
+    <div class="modal-buttons">
+      <button onclick="cerrarModal()">No</button>
+      <button onclick="confirmarEliminar()">Sí, eliminar</button>
+    </div>
+  </dialog>
+
+  <script>
+    const modal = document.getElementById("modalEliminar");
+
+    function abrirModal() {
+      modal.showModal();
+    }
+
+    function cerrarModal() {
+      modal.close();
+    }
+
+    function confirmarEliminar() {
+      alert("Estudiante eliminado ✅");
+      modal.close();
+    }
+  </script>
+</body>
+</html>
